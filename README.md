@@ -73,6 +73,8 @@ docker compose up -d --build
 open http://localhost
 ```
 
+*Note: Databases (PostgreSQL, TimescaleDB, Redis) are accessed internally by Docker services. To query databases from your host machine, use docker exec: `docker exec -it ats_primary_db psql -U admin -d alerts_core_db`.*
+
 ### Option 2: Local Development
 
 **Terminal 1 - Database Infrastructure**
@@ -90,7 +92,7 @@ go run cmd/synthetic-bull/main.go
 
 **Terminal 3 - Frontend**
 ```bash
-cd client
+cd Client
 npm install
 npm run dev
 # Frontend runs on http://localhost:5173
@@ -290,8 +292,8 @@ CONFIG_PATH=./config/development.yaml go run cmd/synthetic-bull/main.go
 # Start the database
 docker compose up postgres-primary timescaledb -d
 
-# Connect to database
-psql -h localhost -U admin -d alerts_core_db
+# Connect to database (use docker exec since ports are not mapped to host)
+docker exec -it ats_primary_db psql -U admin -d alerts_core_db
 ```
 
 ---
